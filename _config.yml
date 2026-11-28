@@ -1,0 +1,37 @@
+# ── Site ────────────────────────────────────────────────────────────
+title: Rubric
+description: A quiet notebook, set in Garamond with red rubrics.
+lang: en
+# For a project site (username.github.io/repo-name) set baseurl to "/repo-name".
+baseurl: ""
+url: ""
+
+# ── Rubric theme options ────────────────────────────────────────────
+rubric:
+  nav_root: /               # folder the sidebar tree starts from ("/" = whole site)
+  numbered_sections: true   # number H2s with roman numerals (I., II., …); per page: numbered: false
+  dropcap: true             # red initial on the first paragraph; per page: dropcap: false
+  footer: "Set in EB Garamond & Jost."
+
+# ── Jekyll ──────────────────────────────────────────────────────────
+permalink: pretty           # notes/a/b.md → /notes/a/b/   (the folder tree relies on this)
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-include-cache    # on the GitHub Pages allow-list; renders the tree once per build
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor

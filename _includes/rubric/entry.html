@@ -1,0 +1,11 @@
+{%- assign en = include.entry -%}
+<li class="entry{% if en.name contains 'index.' %} entry--dir{% endif %}">
+  <a class="entry__title" href="{{ en.url | relative_url }}">{{ en.title }}</a>
+  {%- if en.description %}<span class="entry__dek">{{ en.description }}</span>{% endif -%}
+  {%- if en.category or en.tags.size > 0 -%}
+  <span class="entry__meta">
+    {%- if en.category -%}<span class="entry__cat">{{ en.category }}</span>{%- endif -%}
+    {%- for t in en.tags -%}<span class="entry__tag">{{ t }}</span>{%- endfor -%}
+  </span>
+  {%- endif -%}
+</li>

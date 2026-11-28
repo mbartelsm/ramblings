@@ -1,0 +1,34 @@
+{%- assign ph_segs = page.url | split: "/" -%}
+<header class="page-head">
+  {%- if ph_segs.size > 2 -%}
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{{ '/' | relative_url }}">Home</a>
+    {%- assign ph_acc = "/" -%}
+    {%- for s in ph_segs offset: 1 -%}
+      {%- if forloop.last -%}{%- break -%}{%- endif -%}
+      {%- assign ph_acc = ph_acc | append: s | append: "/" -%}
+      {%- assign ph_page = site.pages | where: "url", ph_acc | first -%}
+      <span class="crumbs__sep" aria-hidden="true">/</span><a href="{{ ph_acc | relative_url }}">{{ ph_page.title | default: s }}</a>
+    {%- endfor -%}
+  </nav>
+  {%- endif -%}
+
+  {%- if page.category -%}
+  <p class="kicker"><a href="{{ '/categories/' | relative_url }}#{{ page.category | slugify }}">{{ page.category }}</a></p>
+  {%- endif -%}
+
+  <h1 class="page-title">{{ page.title | default: site.title }}</h1>
+
+  {%- if page.description -%}
+  <p class="dek">{{ page.description }}</p>
+  {%- endif -%}
+
+  {%- if page.tags.size > 0 or page.date -%}
+  <p class="meta">
+    {%- if page.date -%}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time>{%- endif -%}
+    {%- for t in page.tags -%}
+    <a class="tag" href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">{{ t }}</a>
+    {%- endfor -%}
+  </p>
+  {%- endif -%}
+</header>

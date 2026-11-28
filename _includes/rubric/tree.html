@@ -1,0 +1,45 @@
+{%- comment -%}
+  Recursive folder tree. Renders the direct children of include.prefix,
+  folders first (a folder = a directory with an index.md), then pages.
+  Rendered once per build via include_cached; rubric.js marks the current page.
+
+  Note: `assign` is global in Liquid, so every value used after the recursive
+  include is read from the loop variable `t_kid`, never from t_* variables.
+{%- endcomment -%}
+{%- assign t_prefix = include.prefix | default: "/" -%}
+{%- assign t_plen = t_prefix | size -%}
+{%- assign t_durls = "" -%}
+{%- assign t_furls = "" -%}
+{%- for p in site.pages -%}
+  {%- if p.nav == false or p.title == nil -%}{%- continue -%}{%- endif -%}
+  {%- assign t_head = p.url | slice: 0, t_plen -%}
+  {%- if t_head != t_prefix or p.url == t_prefix -%}{%- continue -%}{%- endif -%}
+  {%- assign t_rest = p.url | slice: t_plen, 9999 | split: "/" -%}
+  {%- if t_rest.size != 1 -%}{%- continue -%}{%- endif -%}
+  {%- if p.name contains "index." -%}
+    {%- assign t_durls = t_durls | append: p.url | append: "|" -%}
+  {%- else -%}
+    {%- assign t_furls = t_furls | append: p.url | append: "|" -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign t_durls = t_durls | split: "|" -%}
+{%- assign t_furls = t_furls | split: "|" -%}
+{%- assign t_dirs = site.pages | where_exp: "p", "t_durls contains p.url" | sort_natural: "title" -%}
+{%- assign t_files = site.pages | where_exp: "p", "t_furls contains p.url" | sort_natural: "title" -%}
+{%- assign t_kids = t_dirs | concat: t_files -%}
+{%- if t_kids.size > 0 -%}
+<ul class="tree__list">
+  {%- for t_kid in t_kids -%}
+    {%- if t_kid.name contains "index." -%}
+  <li class="tree__item tree__item--dir">
+    <details data-tree-dir>
+      <summary><a href="{{ t_kid.url | relative_url }}">{{ t_kid.title }}</a></summary>
+      {%- include rubric/tree.html prefix=t_kid.url -%}
+    </details>
+  </li>
+    {%- else -%}
+  <li class="tree__item"><a href="{{ t_kid.url | relative_url }}">{{ t_kid.title }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+{%- endif -%}

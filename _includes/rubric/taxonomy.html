@@ -1,0 +1,38 @@
+{%- comment -%}
+  Index of all pages grouped by a taxonomy.
+  include.key = "category" (single value) or "tags" (list).
+{%- endcomment -%}
+{%- if include.key == "tags" -%}
+  {%- assign tx_pages = site.pages | where_exp: "p", "p.tags.size > 0" -%}
+  {%- assign tx_terms = tx_pages | map: "tags" | join: "|" | split: "|" | uniq | sort_natural -%}
+{%- else -%}
+  {%- assign tx_pages = site.pages | where_exp: "p", "p.category != nil" -%}
+  {%- assign tx_terms = tx_pages | map: "category" | uniq | sort_natural -%}
+{%- endif -%}
+
+{%- if tx_terms.size == 0 -%}
+<p class="entry-empty">No pages use this yet.</p>
+{%- else -%}
+<p class="term-cloud">
+  {%- for term in tx_terms -%}
+  {%- if include.key == "tags" -%}
+    {%- assign tx_n = tx_pages | where_exp: "p", "p.tags contains term" | size -%}
+  {%- else -%}
+    {%- assign tx_n = tx_pages | where: "category", term | size -%}
+  {%- endif -%}
+  <a href="#{{ term | slugify }}">{{ term }}<sup>{{ tx_n }}</sup></a>
+  {%- endfor -%}
+</p>
+
+{%- for term in tx_terms -%}
+<h2 id="{{ term | slugify }}">{{ term }}</h2>
+{%- if include.key == "tags" -%}
+  {%- assign tx_hits = tx_pages | where_exp: "p", "p.tags contains term" | sort_natural: "title" -%}
+{%- else -%}
+  {%- assign tx_hits = tx_pages | where: "category", term | sort_natural: "title" -%}
+{%- endif -%}
+<ul class="entry-list">
+  {%- for e in tx_hits -%}{%- include rubric/entry.html entry=e -%}{%- endfor -%}
+</ul>
+{%- endfor -%}
+{%- endif -%}

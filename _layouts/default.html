@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+{%- include rubric/head.html -%}
+</head>
+{%- assign numbered = site.rubric.numbered_sections -%}
+{%- if page.numbered == false -%}{%- assign numbered = false -%}{%- endif -%}
+{%- assign dropcap = site.rubric.dropcap -%}
+{%- if page.dropcap == false -%}{%- assign dropcap = false -%}{%- endif -%}
+<body class="{% if numbered %}is-numbered{% endif %}">
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="frame">
+  <header class="masthead">
+    <a class="masthead__title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="masthead__links" aria-label="Indexes">
+      <a href="{{ '/categories/' | relative_url }}">Categories</a>
+      <a href="{{ '/tags/' | relative_url }}">Tags</a>
+      <button class="theme-toggle" type="button" data-theme-toggle title="Colour theme">
+        <span class="theme-toggle__dot" aria-hidden="true"></span><span data-theme-label>Auto</span>
+      </button>
+      <button class="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" data-nav-toggle>Contents</button>
+    </nav>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="Site contents">
+    <p class="pane-label">Contents</p>
+    <div class="search" role="search" data-search hidden>
+      <input class="search__input" id="search-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false"
+             aria-label="Search this site" aria-controls="search-results" aria-expanded="false"
+             data-search-index="{{ '/search.json' | relative_url }}">
+      <kbd class="search__key" aria-hidden="true">/</kbd>
+      <p class="search__status" aria-live="polite" data-search-status></p>
+      <ol class="search__results" id="search-results" role="listbox" aria-label="Search results" data-search-results></ol>
+    </div>
+    <nav class="tree">
+      {%- include_cached rubric/tree.html prefix=site.rubric.nav_root -%}
+    </nav>
+  </aside>
+
+  <aside class="toc" aria-label="Sections on this page" data-toc hidden>
+    <p class="pane-label">Sections</p>
+    <ol class="toc__list" data-toc-list></ol>
+  </aside>
+
+  <main id="content" class="content">
+    <article class="page">
+      {%- include rubric/page-header.html -%}
+      <div class="prose{% if dropcap %} has-dropcap{% endif %}" data-prose>
+        {{ content }}
+      </div>
+    </article>
+    <footer class="colophon">
+      <span class="colophon__mark" aria-hidden="true">❦</span>
+      <p>{{ site.rubric.footer }}</p>
+    </footer>
+  </main>
+</div>
+
+<script src="{{ '/assets/js/rubric.js' | relative_url }}" defer></script>
+</body>
+</html>

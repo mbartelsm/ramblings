@@ -1,0 +1,29 @@
+{%- comment -%} Direct children of include.prefix as an entry list (folders first). {%- endcomment -%}
+{%- assign c_prefix = include.prefix | default: "/" -%}
+{%- assign c_plen = c_prefix | size -%}
+{%- assign c_durls = "" -%}
+{%- assign c_furls = "" -%}
+{%- for p in site.pages -%}
+  {%- if p.nav == false or p.title == nil -%}{%- continue -%}{%- endif -%}
+  {%- assign c_head = p.url | slice: 0, c_plen -%}
+  {%- if c_head != c_prefix or p.url == c_prefix -%}{%- continue -%}{%- endif -%}
+  {%- assign c_rest = p.url | slice: c_plen, 9999 | split: "/" -%}
+  {%- if c_rest.size != 1 -%}{%- continue -%}{%- endif -%}
+  {%- if p.name contains "index." -%}
+    {%- assign c_durls = c_durls | append: p.url | append: "|" -%}
+  {%- else -%}
+    {%- assign c_furls = c_furls | append: p.url | append: "|" -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign c_durls = c_durls | split: "|" -%}
+{%- assign c_furls = c_furls | split: "|" -%}
+{%- assign c_dirs = site.pages | where_exp: "p", "c_durls contains p.url" | sort_natural: "title" -%}
+{%- assign c_files = site.pages | where_exp: "p", "c_furls contains p.url" | sort_natural: "title" -%}
+{%- assign c_kids = c_dirs | concat: c_files -%}
+{%- if c_kids.size > 0 -%}
+<ul class="entry-list">
+  {%- for e in c_kids -%}{%- include rubric/entry.html entry=e -%}{%- endfor -%}
+</ul>
+{%- else -%}
+<p class="entry-empty">Nothing here yet.</p>
+{%- endif -%}

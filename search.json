@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /search.json
+nav: false
+---
+{%- comment -%}
+  Client-side search index. One entry per page; excluded: pages with
+  nav: false or search: false, and pages without a title.
+  t=title u=url c=category g=tags d=description x=plain text
+{%- endcomment -%}
+[
+{%- assign si_first = true -%}
+{%- for p in site.pages -%}
+  {%- if p.title == nil or p.nav == false or p.search == false -%}{%- continue -%}{%- endif -%}
+  {%- unless si_first -%},{%- endunless -%}{%- assign si_first = false %}
+{"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"c":{{ p.category | jsonify }},"g":{{ p.tags | jsonify }},"d":{{ p.description | jsonify }},"x":{{ p.content | markdownify | strip_html | normalize_whitespace | jsonify }}}
+{%- endfor %}
+]
