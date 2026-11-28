@@ -1,10 +1,10 @@
 # ── Site ────────────────────────────────────────────────────────────
-title: Rubric
+title: Ramblings
 description: A quiet notebook, set in Garamond with red rubrics.
 lang: en
 # For a project site (username.github.io/repo-name) set baseurl to "/repo-name".
-baseurl: ""
-url: ""
+baseurl: "/ramblings"
+url: "https://mbartelsm.github.io"
 
 # ── Rubric theme options ────────────────────────────────────────────
 rubric:
