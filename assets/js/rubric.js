@@ -79,8 +79,15 @@
         loading = fetch(input.getAttribute("data-search-index"))
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
           .then(function (data) {
+            var ta = doc.createElement("textarea");
+            function decode(s) {           /* strip_html leaves entities such as &#8617; behind */
+              if (!s || s.indexOf("&") < 0) return s || "";
+              ta.innerHTML = s; return ta.value;
+            }
             index = data.map(function (e) {
               e.g = e.g || [];
+              e.d = decode(e.d);
+              e.x = decode(e.x).replace(/\s*↩︎?/g, "");   /* drop footnote back-arrows */
               e.f = { t: fold(e.t), g: fold(e.g.join(" ")), c: fold(e.c), d: fold(e.d), x: fold(e.x) };
               return e;
             });
